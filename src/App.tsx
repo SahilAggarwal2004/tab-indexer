@@ -4,9 +4,9 @@ import { useState, useEffect, useMemo } from "react";
 import ConfigManager from "./components/ConfigManager";
 import useCurrentUrl from "./hooks/useCurrentUrl";
 import { Selectors, TabConfig } from "./types";
-import { upsertConfig, findMatchingConfig, setEnabled, registerStorageChangeListener, revokeStorageChangeListeners, getStorage } from "./utils/storage/app";
-import { setItem } from "./utils/storage/browser";
-import { getEditingKey } from "./utils/functions";
+import { upsertConfig, findMatchingConfig, setEnabled, registerStorageChangeListener, revokeStorageChangeListeners, getStorage } from "./lib/storage/app";
+import { setItem } from "./lib/storage/browser";
+import { getEditingKey } from "./lib/functions";
 
 export default function App() {
   const [configs, setConfigs] = useState<TabConfig[]>([]);

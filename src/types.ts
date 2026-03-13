@@ -22,7 +22,7 @@ export type SelectorEditorProps = {
 
 export type Selectors = string[];
 
-// utils/storage/app.ts
+// lib/storage/app.ts
 export type ConfigStorage = {
   configs: TabConfig[];
   isEnabled: boolean;
@@ -30,7 +30,7 @@ export type ConfigStorage = {
 
 export type StorageListener = (storage: ConfigStorage) => void;
 
-// utils/functions.ts
+// lib/functions.ts
 export type PartialTabConfig = Optional<TabConfig, "created" | "updated">;
 
 // App.tsx
@@ -42,5 +42,21 @@ export type TabConfig = {
   updated: number;
 };
 
+// background.ts
+export type Message = {
+  action: string;
+  [key: string]: unknown;
+};
+
 // script.ts
 export type Callback<T extends unknown[] = []> = (...args: T) => void;
+
+export type MessageResponse<T = unknown> =
+  | {
+      success: true;
+      data?: T;
+    }
+  | {
+      success: false;
+      error: string;
+    };

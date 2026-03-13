@@ -3,9 +3,9 @@ import { useState, useEffect, useMemo } from "react";
 import { ConfigManagerProps, Selectors, TabConfig } from "../types";
 import SelectorEditor from "./SelectorEditor";
 import { EditIcon, TrashIcon, SaveIcon, XIcon } from "lucide-react";
-import { getItem, removeItem, setItem } from "../utils/storage/browser";
-import { getEditingKey } from "../utils/functions";
-import { deleteConfig, upsertConfig } from "../utils/storage/app";
+import { getItem, removeItem, setItem } from "../lib/storage/browser";
+import { getEditingKey } from "../lib/functions";
+import { deleteConfig, upsertConfig } from "../lib/storage/app";
 
 export default function ConfigManager({ cleanUrl, config, isActive }: ConfigManagerProps) {
   const [isEditing, setIsEditing] = useState(false);

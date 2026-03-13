@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { SetStateAction, useEffect, useState } from "react";
-import { getItem, setItem } from "../utils/storage/browser";
-import { isSetStateFunction } from "../utils/functions";
+import { getItem, setItem } from "../lib/storage/browser";
+import { isSetStateFunction } from "../lib/functions";
 
 export default function useStorage<T>(key: string, initialValue: T, local = true) {
   const [storedValue, setStoredValue] = useState(initialValue);

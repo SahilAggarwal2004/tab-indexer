@@ -1,2 +1,5 @@
 onlyBuiltDependencies:
   - esbuild
+overrides:
+  flatted@<3.4.0: '>=3.4.0'
+  rollup@<2.80.0: '>=2.80.0'

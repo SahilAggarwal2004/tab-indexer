@@ -1,9 +1,9 @@
 import { focusableAttributes, selectionKey } from "./constants";
-import { Callback, CompletedSelection, ConfigStorage } from "./types";
-import { clearHighlights, createOverlay, generateSelector, getTargetElement, hasFocusable, highlightElement, initDOM, removeOverlay, showTemporaryMessage } from "./utils/dom";
-import { findMatchingConfig, getStorage, registerStorageChangeListener, setEnabled } from "./utils/storage/app";
-import { removeItem, setItem } from "./utils/storage/browser";
-import { applyConfig, resetTabIndices } from "./utils/tabIndexer";
+import { Callback, CompletedSelection, ConfigStorage, Message, MessageResponse } from "./types";
+import { clearHighlights, createOverlay, generateSelector, getTargetElement, hasFocusable, highlightElement, initDOM, removeOverlay, showTemporaryMessage } from "./lib/dom";
+import { findMatchingConfig, getStorage, registerStorageChangeListener, setEnabled } from "./lib/storage/app";
+import { removeItem, setItem } from "./lib/storage/browser";
+import { applyConfig, resetTabIndices } from "./lib/tabIndexer";
 
 const debounceTimers = new Map<Callback, number>();
 
@@ -54,7 +54,7 @@ function handleElementClick(event: MouseEvent) {
         stopElementSelection();
 
         // Auto-reopen the popup via background script
-        chrome.runtime.sendMessage({ type: "openPopup" }).catch(() => showTemporaryMessage("Could not auto-open popup"));
+        chrome.runtime.sendMessage<Message>({ action: "openPopup" }).catch(() => showTemporaryMessage("Could not auto-open popup"));
       })
       .catch(() => showTemporaryMessage("Error saving selection"));
   } else showTemporaryMessage("Unable to generate a reliable selector for this element");
@@ -144,12 +144,12 @@ async function setupKeyboardShortcuts() {
 }
 
 function setupMessageListener() {
-  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  chrome.runtime.onMessage.addListener((message: Message, _sender, sendResponse: (response: MessageResponse) => void) => {
     switch (message.action) {
       case "startElementSelection":
         startElementSelection()
           .then(() => sendResponse({ success: true }))
-          .catch(() => sendResponse({ success: false }));
+          .catch(() => sendResponse({ success: false, error: "Failed to start element selection" }));
         return true; // keep the message channel open for async sendResponse
 
       default:

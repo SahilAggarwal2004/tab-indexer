@@ -2,9 +2,9 @@
 import { useState, useEffect } from "react";
 import ReorderList from "react-reorder-list";
 import { PlusIcon, TrashIcon, MousePointerIcon } from "lucide-react";
-import { getItem, removeItem, setItem } from "../utils/storage/browser";
+import { getItem, removeItem, setItem } from "../lib/storage/browser";
 import { selectionKey, selectionValidityMinutes, unitDurations } from "../constants";
-import { CompletedSelection, SelectorEditorProps, Selectors } from "../types";
+import { CompletedSelection, Message, MessageResponse, SelectorEditorProps, Selectors } from "../types";
 
 export default function SelectorEditor({ editingKey, selectors, updateSelectors }: SelectorEditorProps) {
   const [newSelector, setNewSelector] = useState("");
@@ -43,12 +43,12 @@ export default function SelectorEditor({ editingKey, selectors, updateSelectors 
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (!tab.id) throw new Error("No active tab found");
-      const response = await chrome.tabs.sendMessage(tab.id, { action: "startElementSelection" });
+      const response: MessageResponse = await chrome.tabs.sendMessage<Message>(tab.id, { action: "startElementSelection" });
       if (!response.success) throw new Error();
       window.close();
     } catch (error) {
       console.error("Error starting element selection:", error);
-      setError((error as Error).message || "Failed to start element selection");
+      setError("Failed to start element selection. Try reloading the page and then try again.");
     }
   }
 
